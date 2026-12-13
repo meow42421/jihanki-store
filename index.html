@@ -257,12 +257,7 @@
       : x ? '<i></i><span class="vh">Yes</span>' : '<i class="no"></i><span class="vh">No</span>') + "</td>").join("") + "</tr>").join("");
 
   const film = document.getElementById("film");
-  film.muted = true;
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) { film.autoplay = false; film.pause(); film.controls = true; }
-  else {
-    const go = () => film.play().catch(() => { film.controls = true; });
-    new IntersectionObserver(([e]) => e.isIntersecting ? go() : film.pause(), { threshold: 0.25 }).observe(film);
-  }
 
   function report() { parent.postMessage({ jihankiHeight: document.documentElement.scrollHeight }, "*"); }
   addEventListener("load", report); addEventListener("resize", report);
