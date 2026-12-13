@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>JIHANKI: Japanese Vending Machines for Blender</title>
-<meta name="description" content="JIHANKI adds photoreal Japanese vending machines to your Blender scene. 16 looks, 20 languages, 24 currencies, 30 drinks.">
+<title>JIHANKI: The Ultimate Vending Machine for Blender</title>
+<meta name="description" content="Never look for a vending machine again. 16 looks, 20 languages, 24 currencies, 30 drinks.">
 <link rel="icon" href="img/icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,24 +15,17 @@
   body > * { flex: none; }
   .tile { border-radius: 18px; margin-top: 8px; padding: 48px 40px; }
   h2 { font-size: clamp(34px, 5.6vw, 58px); text-wrap: balance; }
-  .sub { margin-top: 12px; color: #a5a19b; max-width: 62ch; }
 
-  .hero { position: relative; height: 540px; margin-top: 0; display: grid; place-items: center; }
-  .hero .lockup { font-size: clamp(50px, 13vw, 136px); }
+  .hero { position: relative; height: 540px; margin-top: 0; padding: 0 28px; display: flex; align-items: center; }
+  .hero h1 { font-size: clamp(34px, 10.4vw, 124px); line-height: .92; text-transform: uppercase; white-space: nowrap; }
+  .hero .lockup { position: absolute; font-size: 44px; }
   .hero .cap { position: absolute; }
-  .hero .jp { position: absolute; font-size: 22px; line-height: 1; }
   .tl { left: 28px; top: 24px; } .tr { right: 28px; top: 24px; text-align: right; }
   .bl { left: 28px; bottom: 24px; } .br { right: 28px; bottom: 24px; text-align: right; }
 
   .shot { position: relative; padding: 0; overflow: hidden; }
   .shot img, .shot video { width: 100%; }
   .shot video { aspect-ratio: 16 / 9; object-fit: cover; background: var(--ink); }
-  .play { position: absolute; inset: 0; width: 100%; border: 0; padding: 0; background: none; cursor: pointer; display: grid; place-items: center; }
-  .play span { display: flex; align-items: center; gap: 12px; background: var(--red); color: #fff; border-radius: 999px; padding: 16px 26px 16px 22px; font: 700 19px/1 var(--display); transition: transform .2s; }
-  .play:hover span { transform: scale(1.05); }
-  .play:focus-visible { outline: 3px solid #fff; outline-offset: -6px; border-radius: 18px; }
-  .play[hidden] { display: none; }
-  .note { padding: 16px 28px 18px; background: var(--ink); color: #a5a19b; }
 
   .stats { display: grid; grid-template-columns: repeat(4, 1fr); padding: 0; }
   .stats div { padding: 26px 28px; border-left: 1px solid var(--line); }
@@ -46,7 +39,7 @@
   .pics img { width: 100%; border-radius: 10px; }
   .pics figcaption { margin-top: 10px; color: #a5a19b; }
   .pics figcaption b { color: var(--cream); font-weight: 500; }
-  .on-cream .pics figcaption, .on-cream .sub { color: #625f5b; }
+  .on-cream .pics figcaption { color: #625f5b; }
   .on-cream .pics figcaption b { color: var(--ink); }
   .names { margin-top: 26px; padding-top: 18px; border-top: 1px solid var(--line); color: #a5a19b; line-height: 1.9; }
 
@@ -71,19 +64,19 @@
   td b { font: 800 19px/1 var(--display); }
   .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
-  body > .closer { flex: 1 0 auto; }   /* takes up what is left if the iframe is taller than the page */
-  .closer { position: relative; min-height: 400px; display: grid; place-items: center; }
-  .closer .badge { width: 112px; height: 170px; }
-  .closer .cap { position: absolute; color: #a5a19b; }
+  body > .closer { flex: 1 0 auto; }
+  .closer { min-height: 480px; padding: 56px 28px 28px; display: flex; flex-direction: column; justify-content: space-between; gap: 40px; }
+  .closer h2 { font-size: clamp(42px, 9.6vw, 112px); }
+  .closer .lockup { font-size: 44px; }
 
   @media (max-width: 760px) {
     body { padding: 5px; font-size: 16px; }
     .tile { padding: 34px 18px; margin-top: 5px; border-radius: 14px; }
-    .hero { height: 420px; }
+    .hero { height: 420px; padding: 0 16px; }
+    .hero .lockup, .closer .lockup { font-size: 34px; }
     .hero .tr { display: none; }
     .tl, .bl { left: 16px; } .tr, .br { right: 16px; } .tl, .tr { top: 16px; } .bl, .br { bottom: 16px; }
     .shot { padding: 0; }
-    .note { padding: 14px 18px; }
     .stats { grid-template-columns: 1fr 1fr; padding: 0; }
     .stats div { padding: 20px; }
     .stats div:nth-child(3) { border-left: 0; }
@@ -97,11 +90,10 @@
     th, td { padding: 11px 5px; }
     thead th { font-size: 14px; }
     td b { font-size: 16px; }
-    .closer { min-height: 300px; }
+    .closer { min-height: 340px; padding: 34px 16px 18px; }
     .systems div { font-size: 16px; gap: 10px; }
   }
   @media (max-width: 560px) { .pics.four { grid-template-columns: 1fr 1fr; } }
-  @media (prefers-reduced-motion: reduce) { .play span { transition: none; } }
 </style>
 </head>
 <body>
@@ -122,14 +114,14 @@
 </svg>
 
 <header class="tile hero on-red">
-  <span class="cap tl">Japanese vending machines<br>for Blender</span>
+  <div class="lockup tl"><svg class="badge" aria-hidden="true"><use href="#badge"/></svg><span class="word">Jihanki</span></div>
   <span class="cap tr">Lite / Standard / Premium</span>
-  <h1 class="lockup"><svg class="badge" aria-hidden="true"><use href="#badge"/></svg><span class="word">Jihanki</span></h1>
-  <span class="jp bl" lang="ja">自販機</span>
-  <span class="cap br">Blender 5.2+<br>Eevee and Cycles</span>
+  <h1>The ultimate<br>vending machine</h1>
+  <span class="cap bl">Blender 5.2+</span>
+  <span class="cap br">Eevee and Cycles</span>
 </header>
 
-<div class="tile shot"><img src="img/hero.jpg" width="2400" height="1200" alt="A red vending machine on a quiet Japanese side street, rendered in Blender"></div>
+<div class="tile shot"><img src="img/hero.jpg" width="2400" height="1200" alt="A red vending machine on a quiet side street, rendered in Blender"></div>
 
 <div class="tile stats on-ink">
   <div><b>16</b><span class="cap">looks</span></div>
@@ -140,39 +132,35 @@
 
 <section class="tile on-ink">
   <h2>16 looks</h2>
-  <p class="sub">One dropdown sets the paint, window, poster, sign and lettering. Every look also comes in 16 colours, or your own.</p>
   <div class="pics four">
-    <figure><img src="img/look_00.jpg" width="760" height="1216" alt="A vending machine with the look Plain White" loading="lazy"><figcaption class="cap"><b>Plain White</b><br>All editions</figcaption></figure>
-    <figure><img src="img/look_01.jpg" width="760" height="1216" alt="A vending machine with the look Cola Red" loading="lazy"><figcaption class="cap"><b>Cola Red</b><br>All editions</figcaption></figure>
-    <figure><img src="img/look_02.jpg" width="760" height="1216" alt="A vending machine with the look Coffee Navy" loading="lazy"><figcaption class="cap"><b>Coffee Navy</b><br>All editions</figcaption></figure>
-    <figure><img src="img/look_03.jpg" width="760" height="1216" alt="A vending machine with the look Tea Green" loading="lazy"><figcaption class="cap"><b>Tea Green</b><br>All editions</figcaption></figure>
-    <figure><img src="img/look_04.jpg" width="760" height="1216" alt="A vending machine with the look Bargain Yellow" loading="lazy"><figcaption class="cap"><b>Bargain Yellow</b><br>All editions</figcaption></figure>
-    <figure><img src="img/look_05.jpg" width="760" height="1216" alt="A vending machine with the look Sky Blue" loading="lazy"><figcaption class="cap"><b>Sky Blue</b><br>All editions</figcaption></figure>
-    <figure><img src="img/look_06.jpg" width="760" height="1216" alt="A vending machine with the look Sakura" loading="lazy"><figcaption class="cap"><b>Sakura</b><br>Standard, Premium</figcaption></figure>
-    <figure><img src="img/look_07.jpg" width="760" height="1216" alt="A vending machine with the look Harbour Blue" loading="lazy"><figcaption class="cap"><b>Harbour Blue</b><br>Standard, Premium</figcaption></figure>
-    <figure><img src="img/look_08.jpg" width="760" height="1216" alt="A vending machine with the look Soda Blue" loading="lazy"><figcaption class="cap"><b>Soda Blue</b><br>Standard, Premium</figcaption></figure>
-    <figure><img src="img/look_09.jpg" width="760" height="1216" alt="A vending machine with the look Café Green" loading="lazy"><figcaption class="cap"><b>Café Green</b><br>Standard, Premium</figcaption></figure>
-    <figure><img src="img/look_10.jpg" width="760" height="1216" alt="A vending machine with the look Night Stripes" loading="lazy"><figcaption class="cap"><b>Night Stripes</b><br>Standard, Premium</figcaption></figure>
-    <figure><img src="img/look_11.jpg" width="760" height="1216" alt="A vending machine with the look Mint Dots" loading="lazy"><figcaption class="cap"><b>Mint Dots</b><br>Standard, Premium</figcaption></figure>
-    <figure><img src="img/look_12.jpg" width="760" height="1216" alt="A vending machine with the look Festival Red" loading="lazy"><figcaption class="cap"><b>Festival Red</b><br>Standard, Premium</figcaption></figure>
-    <figure><img src="img/look_13.jpg" width="760" height="1216" alt="A vending machine with the look Desert Sand" loading="lazy"><figcaption class="cap"><b>Desert Sand</b><br>Standard, Premium</figcaption></figure>
-    <figure><img src="img/look_14.jpg" width="760" height="1216" alt="A vending machine with the look Beach Waves" loading="lazy"><figcaption class="cap"><b>Beach Waves</b><br>Standard, Premium</figcaption></figure>
-    <figure><img src="img/look_15.jpg" width="760" height="1216" alt="A vending machine with the look Pink Rays" loading="lazy"><figcaption class="cap"><b>Pink Rays</b><br>Standard, Premium</figcaption></figure>
+    <figure><img src="img/look_00.jpg" width="760" height="1216" alt="A vending machine with the look Plain White" loading="lazy"><figcaption class="cap"><b>Plain White</b></figcaption></figure>
+    <figure><img src="img/look_01.jpg" width="760" height="1216" alt="A vending machine with the look Cola Red" loading="lazy"><figcaption class="cap"><b>Cola Red</b></figcaption></figure>
+    <figure><img src="img/look_02.jpg" width="760" height="1216" alt="A vending machine with the look Coffee Navy" loading="lazy"><figcaption class="cap"><b>Coffee Navy</b></figcaption></figure>
+    <figure><img src="img/look_03.jpg" width="760" height="1216" alt="A vending machine with the look Tea Green" loading="lazy"><figcaption class="cap"><b>Tea Green</b></figcaption></figure>
+    <figure><img src="img/look_04.jpg" width="760" height="1216" alt="A vending machine with the look Bargain Yellow" loading="lazy"><figcaption class="cap"><b>Bargain Yellow</b></figcaption></figure>
+    <figure><img src="img/look_05.jpg" width="760" height="1216" alt="A vending machine with the look Sky Blue" loading="lazy"><figcaption class="cap"><b>Sky Blue</b></figcaption></figure>
+    <figure><img src="img/look_06.jpg" width="760" height="1216" alt="A vending machine with the look Sakura" loading="lazy"><figcaption class="cap"><b>Sakura</b></figcaption></figure>
+    <figure><img src="img/look_07.jpg" width="760" height="1216" alt="A vending machine with the look Harbour Blue" loading="lazy"><figcaption class="cap"><b>Harbour Blue</b></figcaption></figure>
+    <figure><img src="img/look_08.jpg" width="760" height="1216" alt="A vending machine with the look Soda Blue" loading="lazy"><figcaption class="cap"><b>Soda Blue</b></figcaption></figure>
+    <figure><img src="img/look_09.jpg" width="760" height="1216" alt="A vending machine with the look Café Green" loading="lazy"><figcaption class="cap"><b>Café Green</b></figcaption></figure>
+    <figure><img src="img/look_10.jpg" width="760" height="1216" alt="A vending machine with the look Night Stripes" loading="lazy"><figcaption class="cap"><b>Night Stripes</b></figcaption></figure>
+    <figure><img src="img/look_11.jpg" width="760" height="1216" alt="A vending machine with the look Mint Dots" loading="lazy"><figcaption class="cap"><b>Mint Dots</b></figcaption></figure>
+    <figure><img src="img/look_12.jpg" width="760" height="1216" alt="A vending machine with the look Festival Red" loading="lazy"><figcaption class="cap"><b>Festival Red</b></figcaption></figure>
+    <figure><img src="img/look_13.jpg" width="760" height="1216" alt="A vending machine with the look Desert Sand" loading="lazy"><figcaption class="cap"><b>Desert Sand</b></figcaption></figure>
+    <figure><img src="img/look_14.jpg" width="760" height="1216" alt="A vending machine with the look Beach Waves" loading="lazy"><figcaption class="cap"><b>Beach Waves</b></figcaption></figure>
+    <figure><img src="img/look_15.jpg" width="760" height="1216" alt="A vending machine with the look Pink Rays" loading="lazy"><figcaption class="cap"><b>Pink Rays</b></figcaption></figure>
   </div>
 </section>
 
 <section class="tile on-cream flow">
   <div>
     <h2><span>Pick a look.</span><span>Add it.</span><span>Change it.</span></h2>
-    <p class="sub">Everything is a dropdown or a slider. Randomize gives you a new machine with every click.</p>
   </div>
   <div class="panel-shot"><img src="img/panel.jpg" width="736" height="2218" alt="The JIHANKI panel in Blender's sidebar, with Randomize, the look picture and the settings" loading="lazy"></div>
 </section>
 
 <div class="tile shot">
-  <video id="film" src="img/push_in.mp4" poster="img/push_in.jpg" playsinline muted preload="none" aria-label="The camera moves toward a vending machine that keeps changing its look"></video>
-  <button class="play" id="play"><span><svg width="16" height="18" viewBox="0 0 16 18" aria-hidden="true"><path d="M1 1 L15 9 L1 17 Z" fill="#fff"/></svg>Play, 12 seconds</span></button>
-  <p class="note cap">One scene, 27 changes. Fast cuts at the end.</p>
+  <video id="film" src="img/push_in.mp4" poster="img/push_in.jpg" width="1280" height="720" autoplay muted loop playsinline preload="auto" aria-label="The camera moves toward a vending machine that keeps changing its look"></video>
 </div>
 
 <section class="tile on-ink">
@@ -192,7 +180,6 @@
 
 <section class="tile on-ink">
   <h2>20 languages</h2>
-  <p class="sub">Labels, price tags, buttons, stickers, posters and signs all change together, and the prices follow. Standard and Premium.</p>
   <div class="pics four">
     <figure><img src="img/lang_ja.jpg" width="800" height="1000" alt="The same vending machine kit in Japanese" loading="lazy"><figcaption class="cap"><b>Japanese</b></figcaption></figure>
     <figure><img src="img/lang_en.jpg" width="800" height="1000" alt="The same vending machine kit in English" loading="lazy"><figcaption class="cap"><b>English</b></figcaption></figure>
@@ -208,7 +195,6 @@
 
 <section class="tile on-ink">
   <h2>New, or left out in the rain</h2>
-  <p class="sub">One slider takes the paint from brand new to rusted through: streaks, chips, primer, bare steel, rust.</p>
   <div class="pics four">
     <figure><img src="img/wear_0.jpg" width="800" height="1150" alt="The machine brand new" loading="lazy"><figcaption class="cap"><b>Wear 0</b></figcaption></figure>
     <figure><img src="img/wear_1.jpg" width="800" height="1150" alt="The machine with light dirt and chips" loading="lazy"><figcaption class="cap"><b>Wear 0.35</b></figcaption></figure>
@@ -219,7 +205,6 @@
 
 <section class="tile on-ink">
   <h2>30 drinks</h2>
-  <p class="sub">Fill the machine, set every slot yourself, or use the bottles and cans on their own.</p>
   <div class="pics">
     <figure class="wide"><img src="img/drinks.jpg" width="2000" height="1000" alt="The 30 bottles and cans" loading="lazy"></figure>
     <figure class="wide"><img src="img/shelves.jpg" width="2400" height="1200" alt="Close view of the lit shelves with bottles, price tags and buttons" loading="lazy"></figure>
@@ -228,13 +213,11 @@
 
 <section class="tile on-ink">
   <h2>Your own brand</h2>
-  <p class="sub">The Language Maker runs in your browser. Type your words, rename the brands, drop in your pictures, then load them onto any machine. Standard and Premium.</p>
   <div class="pics"><figure class="wide"><img src="img/maker.jpg" width="2000" height="1125" alt="The Language Maker page with fields for every word and a preview of the labels" loading="lazy"></figure></div>
 </section>
 
 <section class="tile on-ink">
   <h2>2 scenes, ready to render</h2>
-  <p class="sub">Lit, dressed and with cameras set. Street Corner includes the camera move from the film above. Premium.</p>
   <div class="pics">
     <figure><img src="img/scene_corner.jpg" width="1400" height="933" alt="Street Corner: one machine beside a utility pole and a shutter" loading="lazy"><figcaption class="cap"><b>Street Corner</b> &middot; Cycles</figcaption></figure>
     <figure><img src="img/scene_row.jpg" width="1400" height="933" alt="Three in a Row: three machines against a metal wall" loading="lazy"><figcaption class="cap"><b>Three in a Row</b> &middot; Eevee and Cycles</figcaption></figure>
@@ -251,14 +234,12 @@
   </div>
 </section>
 
-<footer class="tile closer on-ink">
-  <span class="cap tl">Jihanki</span>
-  <svg class="badge" aria-hidden="true"><use href="#badge"/></svg>
-  <span class="cap br">Japanese vending machines for Blender</span>
+<footer class="tile closer on-red">
+  <h2>Never look for a vending machine again.</h2>
+  <div class="lockup"><svg class="badge" aria-hidden="true"><use href="#badge"/></svg><span class="word">Jihanki</span></div>
 </footer>
 
 <script>
-  // editions: feature, then Lite / Standard / Premium (text is shown as it is, 1 and 0 as a dot or a dash)
   const rows = [
     ["Looks", "6", "16", "16"],
     ["Languages", "2", "20", "20"],
@@ -275,12 +256,14 @@
     `<tr><th scope="row">${name}</th>` + v.map(x => "<td>" + (typeof x === "string" ? `<b>${x}</b>`
       : x ? '<i></i><span class="vh">Yes</span>' : '<i class="no"></i><span class="vh">No</span>') + "</td>").join("") + "</tr>").join("");
 
-  const film = document.getElementById("film"), play = document.getElementById("play");
-  play.onclick = () => { film.play(); play.hidden = true; film.focus(); };
-  film.onclick = () => film.pause();
-  film.onpause = film.onended = () => { play.hidden = false; };
+  const film = document.getElementById("film");
+  film.muted = true;
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { film.autoplay = false; film.pause(); film.controls = true; }
+  else {
+    const go = () => film.play().catch(() => { film.controls = true; });
+    new IntersectionObserver(([e]) => e.isIntersecting ? go() : film.pause(), { threshold: 0.25 }).observe(film);
+  }
 
-  // Tells a page that embeds this one how tall it is (used by embed_test.html; harmless elsewhere).
   function report() { parent.postMessage({ jihankiHeight: document.documentElement.scrollHeight }, "*"); }
   addEventListener("load", report); addEventListener("resize", report);
 </script>

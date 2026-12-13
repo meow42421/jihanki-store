@@ -1,6 +1,3 @@
-/* JIHANKI brand: the OVERHEAD system with its own red.  Flat and quiet: ink, cream, one red, a chunky badge
-   (a vending machine), a heavy grotesque for the name and a small mono for captions.  The renders carry the page.
-   Shared by the store page (index.html), the gallery cards (cards.html) and the promo art (promo.html). */
 :root {
   --ink: #1b1c1e; --black: #0c0c0d; --cream: #f3ece4; --red: #e3231b; --mute: #8d8a86; --line: #2e2f32;
   --display: "Inter Tight", Inter, system-ui, "Segoe UI", sans-serif;
@@ -16,7 +13,6 @@ h1, h2, .word, .big { font-family: var(--display); font-weight: 800; letter-spac
 .cap { font: 500 12px/1.45 var(--mono); letter-spacing: .06em; text-transform: uppercase; }
 .jp { font-family: var(--jp); font-weight: 900; letter-spacing: .04em; }
 
-/* the badge: --bg is the machine, --fg the window, drinks and flap cut into it */
 .badge { display: block; --bg: var(--cream); --fg: var(--red); }
 .lockup { display: flex; align-items: center; gap: .2em; }
 .lockup .badge { width: .66em; height: 1em; flex: none; }
