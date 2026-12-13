@@ -59,7 +59,10 @@
   thead th { border-top: 0; font: 800 20px/1 var(--display); padding-bottom: 14px; }
   th[scope=row] { text-align: left; font-weight: 500; padding-left: 0; }
   td i { display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: var(--ink); }
-  td:last-child i { background: var(--red); }
+  th:last-child, td:last-child { background: var(--red); color: #fff; border-top-color: rgba(255,255,255,.28); }
+  thead th:last-child { border-radius: 12px 12px 0 0; padding-top: 16px; }
+  tbody tr:last-child td:last-child { border-radius: 0 0 12px 12px; }
+  td:last-child i { background: #fff; }
   td i.no, td:last-child i.no { background: rgba(27,28,30,.22); height: 2px; border-radius: 1px; vertical-align: middle; }
   td b { font: 800 19px/1 var(--display); }
   .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
@@ -140,16 +143,16 @@
     <figure><img src="img/look_03.jpg" width="760" height="1216" alt="A vending machine with the look Tea Green" loading="lazy"><figcaption class="cap"><b>Tea Green</b></figcaption></figure>
     <figure><img src="img/look_04.jpg" width="760" height="1216" alt="A vending machine with the look Bargain Yellow" loading="lazy"><figcaption class="cap"><b>Bargain Yellow</b></figcaption></figure>
     <figure><img src="img/look_05.jpg" width="760" height="1216" alt="A vending machine with the look Sky Blue" loading="lazy"><figcaption class="cap"><b>Sky Blue</b></figcaption></figure>
-    <figure><img src="img/look_06.jpg" width="760" height="1216" alt="A vending machine with the look Sakura" loading="lazy"><figcaption class="cap"><b>Sakura</b></figcaption></figure>
-    <figure><img src="img/look_07.jpg" width="760" height="1216" alt="A vending machine with the look Harbour Blue" loading="lazy"><figcaption class="cap"><b>Harbour Blue</b></figcaption></figure>
-    <figure><img src="img/look_08.jpg" width="760" height="1216" alt="A vending machine with the look Soda Blue" loading="lazy"><figcaption class="cap"><b>Soda Blue</b></figcaption></figure>
-    <figure><img src="img/look_09.jpg" width="760" height="1216" alt="A vending machine with the look Café Green" loading="lazy"><figcaption class="cap"><b>Café Green</b></figcaption></figure>
-    <figure><img src="img/look_10.jpg" width="760" height="1216" alt="A vending machine with the look Night Stripes" loading="lazy"><figcaption class="cap"><b>Night Stripes</b></figcaption></figure>
-    <figure><img src="img/look_11.jpg" width="760" height="1216" alt="A vending machine with the look Mint Dots" loading="lazy"><figcaption class="cap"><b>Mint Dots</b></figcaption></figure>
-    <figure><img src="img/look_12.jpg" width="760" height="1216" alt="A vending machine with the look Festival Red" loading="lazy"><figcaption class="cap"><b>Festival Red</b></figcaption></figure>
-    <figure><img src="img/look_13.jpg" width="760" height="1216" alt="A vending machine with the look Desert Sand" loading="lazy"><figcaption class="cap"><b>Desert Sand</b></figcaption></figure>
-    <figure><img src="img/look_14.jpg" width="760" height="1216" alt="A vending machine with the look Beach Waves" loading="lazy"><figcaption class="cap"><b>Beach Waves</b></figcaption></figure>
-    <figure><img src="img/look_15.jpg" width="760" height="1216" alt="A vending machine with the look Pink Rays" loading="lazy"><figcaption class="cap"><b>Pink Rays</b></figcaption></figure>
+    <figure><img src="img/look_08.jpg" width="760" height="1216" alt="A vending machine with the look Soda Blue" loading="lazy"><figcaption class="cap"><b>Soda Blue</b> &middot; Standard</figcaption></figure>
+    <figure><img src="img/look_09.jpg" width="760" height="1216" alt="A vending machine with the look Café Green" loading="lazy"><figcaption class="cap"><b>Café Green</b> &middot; Standard</figcaption></figure>
+    <figure><img src="img/look_11.jpg" width="760" height="1216" alt="A vending machine with the look Mint Dots" loading="lazy"><figcaption class="cap"><b>Mint Dots</b> &middot; Standard</figcaption></figure>
+    <figure><img src="img/look_13.jpg" width="760" height="1216" alt="A vending machine with the look Desert Sand" loading="lazy"><figcaption class="cap"><b>Desert Sand</b> &middot; Standard</figcaption></figure>
+    <figure><img src="img/look_06.jpg" width="760" height="1216" alt="A vending machine with the look Sakura" loading="lazy"><figcaption class="cap"><b>Sakura</b> &middot; Premium</figcaption></figure>
+    <figure><img src="img/look_07.jpg" width="760" height="1216" alt="A vending machine with the look Harbour Blue" loading="lazy"><figcaption class="cap"><b>Harbour Blue</b> &middot; Premium</figcaption></figure>
+    <figure><img src="img/look_10.jpg" width="760" height="1216" alt="A vending machine with the look Night Stripes" loading="lazy"><figcaption class="cap"><b>Night Stripes</b> &middot; Premium</figcaption></figure>
+    <figure><img src="img/look_12.jpg" width="760" height="1216" alt="A vending machine with the look Festival Red" loading="lazy"><figcaption class="cap"><b>Festival Red</b> &middot; Premium</figcaption></figure>
+    <figure><img src="img/look_14.jpg" width="760" height="1216" alt="A vending machine with the look Beach Waves" loading="lazy"><figcaption class="cap"><b>Beach Waves</b> &middot; Premium</figcaption></figure>
+    <figure><img src="img/look_15.jpg" width="760" height="1216" alt="A vending machine with the look Pink Rays" loading="lazy"><figcaption class="cap"><b>Pink Rays</b> &middot; Premium</figcaption></figure>
   </div>
 </section>
 
@@ -214,15 +217,12 @@
 
 <section class="tile on-ink">
   <h2>Your own brand</h2>
-  <div class="pics"><figure class="wide"><img src="img/maker.jpg" width="2000" height="1125" alt="The Language Maker page with fields for every word and a preview of the labels" loading="lazy"></figure></div>
+  <div class="pics"><figure class="wide"><img src="img/maker.jpg" width="2000" height="1125" alt="The Language Maker page with fields for every word and a preview of the labels" loading="lazy"><figcaption class="cap"><b>Language Maker</b> &middot; Premium</figcaption></figure></div>
 </section>
 
 <section class="tile on-ink">
-  <h2>2 scenes, ready to render</h2>
-  <div class="pics">
-    <figure><img src="img/scene_corner.jpg" width="1400" height="933" alt="Street Corner: one machine beside a utility pole and a shutter" loading="lazy"><figcaption class="cap"><b>Street Corner</b> &middot; Cycles</figcaption></figure>
-    <figure><img src="img/scene_row.jpg" width="1400" height="933" alt="Three in a Row: three machines against a metal wall" loading="lazy"><figcaption class="cap"><b>Three in a Row</b> &middot; Eevee and Cycles</figcaption></figure>
-  </div>
+  <h2>Sharp in close-ups</h2>
+  <div class="pics"><figure class="wide"><img src="img/labels.jpg" width="2400" height="1200" alt="Bottles on the shelf from very near, with sharp labels" loading="lazy"><figcaption class="cap"><b>Double-size labels</b> &middot; Premium</figcaption></figure></div>
 </section>
 
 <section class="tile on-cream">
@@ -242,16 +242,15 @@
 
 <script>
   const rows = [
-    ["Looks", "6", "16", "16"],
+    ["Looks", "6", "10", "16"],
     ["Languages", "2", "20", "20"],
+    ["Your own brand, with the Language Maker", 0, 0, 1],
+    ["Double-size labels for close-ups", 0, 0, 1],
     ["Colours, drinks, sizes, wear, 24 currencies", 1, 1, 1],
     ["Randomize, rows of machines", 1, 1, 1],
     ["30 drinks on their own", 1, 1, 1],
     ["Make Editable Copy", 1, 1, 1],
-    ["Your own pictures", 1, 1, 1],
-    ["Language Maker: your own words and brands", 0, 1, 1],
-    ["Double-size labels for close-ups", 0, 0, 1],
-    ["The two scenes", 0, 0, 1],
+    ["Your own paint, poster and sign pictures", 1, 1, 1],
   ];
   document.getElementById("ed").innerHTML = rows.map(([name, ...v]) =>
     `<tr><th scope="row">${name}</th>` + v.map(x => "<td>" + (typeof x === "string" ? `<b>${x}</b>`
